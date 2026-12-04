@@ -22,10 +22,10 @@ public class AuthService {
 
     public Map<String, Object> login(String username, String password) {
         Usuario user = usuarioRepository.findByUsernameAndActivoTrue(username)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario o contraseÒa incorrectos"));
+                .orElseThrow(() -> new IllegalArgumentException("Usuario o contrase√±a incorrectos"));
 
         if (!passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new IllegalArgumentException("Usuario o contraseÒa incorrectos");
+            throw new IllegalArgumentException("Usuario o contrase√±a incorrectos");
         }
 
         String token = jwtUtil.generarToken(user.getUsername(), user.getRol());

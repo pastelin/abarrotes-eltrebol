@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abarrotes "El Trébol" - Punto de Venta e Inventario</title>
+    <title>Abarrotes "El TrÃ©bol" - Punto de Venta e Inventario</title>
     <style>
         :root { --primary: #15803d; --primary-dark: #166534; --bg: #f3f4f6; --card: #ffffff; --text: #1f2937; --danger: #dc2626; --warn: #d97706; }
         * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -37,10 +37,10 @@
 <body>
 
 <header>
-    <h1>?? Abarrotes "El Trébol" ? Sistema POS e Inventario</h1>
+    <h1>?? Abarrotes "El TrÃ©bol" ? Sistema POS e Inventario</h1>
     <div id="userBar" class="hidden">
         <span id="userInfo" style="margin-right: 12px;"></span>
-        <button class="secondary" onclick="logout()">Cerrar Sesión</button>
+        <button class="secondary" onclick="logout()">Cerrar SesiÃ³n</button>
     </div>
 </header>
 
@@ -49,14 +49,14 @@
 
     <!-- PANTALLA DE LOGIN (RF-01) -->
     <div id="loginView" class="card login-box">
-        <h2 style="margin-top:0;">Iniciar Sesión</h2>
+        <h2 style="margin-top:0;">Iniciar SesiÃ³n</h2>
         <label>Usuario</label>
         <input type="text" id="loginUser" placeholder="Ej. admin o cajero" value="admin">
-        <label>Contraseña</label>
+        <label>ContraseÃ±a</label>
         <input type="password" id="loginPass" placeholder="????????" value="admin123">
         <button style="width:100%;" onclick="login()">Entrar al Sistema</button>
         <p style="font-size:0.82rem; color:#6b7280; margin-top:14px;">
-            Demo: <b>admin / admin123</b> (Dueño) | <b>cajero / cajero123</b> (Mostrador)
+            Demo: <b>admin / admin123</b> (DueÃ±o) | <b>cajero / cajero123</b> (Mostrador)
         </p>
     </div>
 
@@ -64,7 +64,7 @@
     <div id="appView" class="hidden">
         <div class="tabs">
             <button id="tabPos" class="active" onclick="showTab('pos')">?? Punto de Venta (Mostrador)</button>
-            <button id="tabInv" onclick="showTab('inv')">?? Inventario y Catálogo</button>
+            <button id="tabInv" onclick="showTab('inv')">?? Inventario y CatÃ¡logo</button>
             <button id="tabCut" onclick="showTab('cut')">?? Corte de Caja Diario</button>
             <button id="tabUsr" class="admin-only" onclick="showTab('usr')">?? Usuarios</button>
         </div>
@@ -72,10 +72,10 @@
         <!-- VISTA 1: PUNTO DE VENTA (RF-05, RF-08, RF-09) -->
         <div id="viewPos" class="grid-2">
             <div class="card">
-                <h3 style="margin-top:0;">Buscar Productos (Nombre o Código de Barras)</h3>
-                <input type="text" id="searchPos" placeholder="Escribe nombre o escanea código..." onkeyup="buscarProductosPos()">
+                <h3 style="margin-top:0;">Buscar Productos (Nombre o CÃ³digo de Barras)</h3>
+                <input type="text" id="searchPos" placeholder="Escribe nombre o escanea cÃ³digo..." onkeyup="buscarProductosPos()">
                 <table>
-                    <thead><tr><th>Código</th><th>Producto</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
+                    <thead><tr><th>CÃ³digo</th><th>Producto</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
                     <tbody id="posCatalogBody"></tbody>
                 </table>
             </div>
@@ -83,11 +83,11 @@
             <div class="card">
                 <h3 style="margin-top:0;">Ticket de Venta Actual</h3>
                 <table>
-                    <thead><tr><th>Artículo</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
+                    <thead><tr><th>ArtÃ­culo</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
                     <tbody id="cartBody"></tbody>
                 </table>
                 <div class="total-banner">Total: $<span id="cartTotal">0.00</span></div>
-                <label>Método de Pago</label>
+                <label>MÃ©todo de Pago</label>
                 <select id="payMethod">
                     <option value="EFECTIVO">Efectivo</option>
                     <option value="TRANSFERENCIA">Transferencia</option>
@@ -109,12 +109,12 @@
             <div class="card admin-only">
                 <h3 style="margin-top:0;">Registrar Nuevo Producto</h3>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px;">
-                    <input type="text" id="pCodigo" placeholder="Código de barras">
+                    <input type="text" id="pCodigo" placeholder="CÃ³digo de barras">
                     <input type="text" id="pNombre" placeholder="Nombre del producto">
-                    <input type="text" id="pCat" placeholder="Categoría (ej. Bebidas)">
+                    <input type="text" id="pCat" placeholder="CategorÃ­a (ej. Bebidas)">
                     <input type="number" step="0.50" id="pPrecio" placeholder="Precio Venta ($)">
                     <input type="number" id="pStock" placeholder="Stock Inicial">
-                    <input type="number" id="pMin" placeholder="Stock Mínimo">
+                    <input type="number" id="pMin" placeholder="Stock MÃ­nimo">
                 </div>
                 <button onclick="crearProducto()">+ Guardar Producto</button>
             </div>
@@ -122,7 +122,7 @@
             <div class="card">
                 <h3 style="margin-top:0;">Existencias en Tienda</h3>
                 <table>
-                    <thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Mín.</th><th>Estado</th><th class="admin-only">Acciones</th></tr></thead>
+                    <thead><tr><th>CÃ³digo</th><th>Producto</th><th>CategorÃ­a</th><th>Precio</th><th>Stock</th><th>MÃ­n.</th><th>Estado</th><th class="admin-only">Acciones</th></tr></thead>
                     <tbody id="invBody"></tbody>
                 </table>
             </div>
@@ -138,7 +138,7 @@
                 </div>
                 <div class="total-banner" id="cutSummary">Ventas: 0 | Total: $0.00</div>
                 <table>
-                    <thead><tr><th>Folio</th><th>Hora</th><th>Cajero</th><th>Método</th><th>Total</th><th>Recibido</th><th>Cambio</th></tr></thead>
+                    <thead><tr><th>Folio</th><th>Hora</th><th>Cajero</th><th>MÃ©todo</th><th>Total</th><th>Recibido</th><th>Cambio</th></tr></thead>
                     <tbody id="cutBody"></tbody>
                 </table>
             </div>
@@ -151,7 +151,7 @@
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
                     <input type="text" id="uNombre" placeholder="Nombre completo">
                     <input type="text" id="uUser" placeholder="Usuario">
-                    <input type="password" id="uPass" placeholder="Contraseña">
+                    <input type="password" id="uPass" placeholder="ContraseÃ±a">
                     <select id="uRol"><option value="CAJERO">CAJERO</option><option value="ADMIN">ADMIN</option></select>
                 </div>
                 <button onclick="crearUsuario()">Crear Cuenta</button>
@@ -184,7 +184,7 @@ async function api(url, opts = {}) {
     opts.headers = { 'Content-Type': 'application/json', ...(token ? { 'Authorization': 'Bearer ' + token } : {}), ...(opts.headers || {}) };
     const res = await fetch(url, opts);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Error en la operación (' + res.status + ')');
+    if (!res.ok) throw new Error(data.error || 'Error en la operaciÃ³n (' + res.status + ')');
     return data;
 }
 
@@ -244,7 +244,7 @@ function agregarCarrito(id) {
     if (!prod) return;
     const item = carrito.find(c => c.productoId === id);
     if (item) {
-        if (item.cantidad + 1 > prod.stockActual) return notify('No hay más stock disponible', true);
+        if (item.cantidad + 1 > prod.stockActual) return notify('No hay mÃ¡s stock disponible', true);
         item.cantidad++;
     } else {
         carrito.push({ productoId: prod.id, nombre: prod.nombre, precio: prod.precioVenta, cantidad: 1 });
@@ -295,7 +295,7 @@ async function cargarInventario() {
         const bajos = lista.filter(p => p.stockBajo);
         const banner = document.getElementById('lowStockBanner');
         if (bajos.length > 0) {
-            banner.textContent = '?? Alerta de stock mínimo en: ' + bajos.map(b => `${b.nombre} (${b.stockActual} uds)`).join(', ');
+            banner.textContent = '?? Alerta de stock mÃ­nimo en: ' + bajos.map(b => `${b.nombre} (${b.stockActual} uds)`).join(', ');
             banner.classList.remove('hidden');
         } else banner.classList.add('hidden');
 
@@ -303,7 +303,7 @@ async function cargarInventario() {
             <tr>
                 <td>${p.codigo}</td><td>${p.nombre}</td><td>${p.categoria}</td><td>$${p.precioVenta.toFixed(2)}</td>
                 <td><b>${p.stockActual}</b></td><td>${p.stockMinimo}</td>
-                <td>${p.stockBajo ? '<span class="badge-low">Stock Bajo</span>' : '<span class="badge-ok">Óptimo</span>'}</td>
+                <td>${p.stockBajo ? '<span class="badge-low">Stock Bajo</span>' : '<span class="badge-ok">Ã“ptimo</span>'}</td>
                 <td class="${role !== 'ADMIN' ? 'hidden' : ''}">
                     <button onclick="resurtir(${p.id})">+ Resurtir</button>
                 </td>
@@ -330,7 +330,7 @@ async function crearProducto() {
 }
 
 async function resurtir(id) {
-    const cant = prompt('¿Cuántas unidades ingresan al almacén?');
+    const cant = prompt('Â¿CuÃ¡ntas unidades ingresan al almacÃ©n?');
     if (!cant) return;
     try {
         await api(`/api/inventory/${id}/restock`, { method: 'PATCH', body: JSON.stringify({ cantidad: parseInt(cant) }) });

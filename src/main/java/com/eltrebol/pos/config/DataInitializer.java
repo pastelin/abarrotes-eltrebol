@@ -19,7 +19,7 @@ public class DataInitializer {
         return args -> {
             if (userRepo.count() == 0) {
                 Usuario admin = new Usuario();
-                admin.setNombreCompleto("Dueño Abarrotes El Trébol");
+                admin.setNombreCompleto("DueÃ±o Abarrotes El TrÃ©bol");
                 admin.setUsername("admin");
                 admin.setPasswordHash(encoder.encode("admin123"));
                 admin.setRol("ADMIN");
@@ -36,8 +36,8 @@ public class DataInitializer {
             if (prodRepo.count() == 0) {
                 prodRepo.saveAll(List.of(
                     crearProd("7501055300075", "Coca-Cola 600ml", "Bebidas", 19.00, 24, 6),
-                    crearProd("7501000111206", "Pan Blanco Bimbo Grande", "Panadería", 48.50, 10, 3),
-                    crearProd("7501020548501", "Leche Entera Lala 1L", "Lácteos", 28.00, 15, 5),
+                    crearProd("7501000111206", "Pan Blanco Bimbo Grande", "PanaderÃ­a", 48.50, 10, 3),
+                    crearProd("7501020548501", "Leche Entera Lala 1L", "LÃ¡cteos", 28.00, 15, 5),
                     crearProd("7501011115606", "Sabritas Sal 45g", "Botanas", 18.00, 4, 5),
                     crearProd("7501025402105", "Aceite Nutrioli 850ml", "Despensa", 42.00, 12, 4),
                     crearProd("7501006559019", "Detergente Roma 1kg", "Limpieza", 36.00, 3, 5)

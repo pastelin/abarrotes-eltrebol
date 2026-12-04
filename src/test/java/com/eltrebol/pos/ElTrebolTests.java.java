@@ -27,7 +27,7 @@ class ElTrebolTests {
     @Test
     void pruebaLoginExitosoYTokenJwt() {
         Map<String, Object> resp = authService.login("admin", "admin123");
-        assertNotNull(resp.get("token"), "Debe retornar un token JWT válido");
+        assertNotNull(resp.get("token"), "Debe retornar un token JWT vÃ¡lido");
         assertEquals("ADMIN", resp.get("rol"));
     }
 
@@ -42,7 +42,7 @@ class ElTrebolTests {
     void pruebaRegistroProductoYAlertaStockBajo() {
         Producto p = new Producto();
         p.setCodigo("TEST-001");
-        p.setNombre("Galletas Marías 170g");
+        p.setNombre("Galletas MarÃ­as 170g");
         p.setCategoria("Galletas");
         p.setPrecioVenta(16.50);
         p.setStockActual(2);
@@ -80,7 +80,7 @@ class ElTrebolTests {
     void pruebaVentaRechazadaPorStockInsuficiente() {
         Producto p = new Producto();
         p.setCodigo("TEST-003");
-        p.setNombre("Atún en Agua");
+        p.setNombre("AtÃºn en Agua");
         p.setCategoria("Enlatados");
         p.setPrecioVenta(25.00);
         p.setStockActual(1);

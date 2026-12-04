@@ -27,7 +27,7 @@ public class SalesService {
     @Transactional
     public Venta procesarVenta(String cajero, String metodoPago, Double montoRecibido, List<ItemCarrito> items) {
         if (items == null || items.isEmpty()) {
-            throw new IllegalArgumentException("El carrito de venta est· vacÌo");
+            throw new IllegalArgumentException("El carrito de venta est√° vac√≠o");
         }
 
         Venta venta = new Venta();
