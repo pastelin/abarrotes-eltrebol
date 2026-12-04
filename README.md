@@ -1,4 +1,4 @@
-# ?? Abarrotes "El Trébol" ? Sistema Punto de Venta (POS) e Inventario
+# Abarrotes "El Trébol" - Sistema Punto de Venta (POS) e Inventario
 
 ## 1. Resumen Ejecutivo
 
