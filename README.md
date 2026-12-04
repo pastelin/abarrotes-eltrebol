@@ -1,41 +1,34 @@
-# Abarrotes "El TrÃ©bol" - Sistema POS e Inventario
+# Abarrotes "El Trébol" - Sistema Punto de Venta (POS) e Inventario
 
-## DescripciÃ³n del Proyecto
-SoluciÃ³n web empresarial desarrollada en Java 17 y Spring Boot para la gestiÃ³n integral de ventas en mostrador (POS), control de inventarios en tiempo real y corte de caja diario de la PyME Abarrotes "El TrÃ©bol".
+## 1. Resumen Ejecutivo
 
-## ProblemÃ¡tica y AnÃ¡lisis
-Anteriormente, el establecimiento llevaba el control de ventas, precios y entradas de mercancÃ­a en un cuaderno fÃ­sico, provocando desabasto inesperado, errores manuales de cÃ¡lculo en horas pico y falta de visibilidad financiera diaria.
+### Descripción del Proyecto
+**Abarrotes "El Trébol" POS** es una aplicación web empresarial desarrollada en **Java 17 y Spring Boot**, diseñada para digitalizar y automatizar la gestión de ventas en mostrador, el control de existencias en almacén y el corte de caja diario de una PyME del sector comercio minorista.
 
-## SoluciÃ³n Desarrollada
-AplicaciÃ³n web modular basada en arquitectura orientada a servicios independientes:
-- MÃ³dulo de Seguridad (`auth`): autenticaciÃ³n mediante JWT, cifrado de contraseÃ±as con BCrypt y control de acceso por roles (`ADMIN` y `CAJERO`).
-- MÃ³dulo de Inventario (`inventory`): gestiÃ³n CRUD de productos, bÃºsqueda rÃ¡pida por nombre/cÃ³digo, registro de resurtidos y alertas automÃ¡ticas de stock mÃ­nimo.
-- MÃ³dulo de Ventas (`sales`): carrito de punto de venta, cÃ¡lculo automÃ¡tico de cambio, descuento transaccional de existencias y consulta de corte de caja diario.
+### Problema Identificado
+Previamente, el establecimiento administraba sus precios, inventario y ventas diarias únicamente en un cuaderno físico. Esto provocaba desabasto inesperado en productos de alta rotación, errores de suma manual durante horas pico, falta de visibilidad financiera al cierre de jornada y pérdida de tiempo en conteos físicos.
 
-## Requisitos Funcionales Cubiertos
-- RF-01: inicio de sesiÃ³n con credenciales institucionales.
-- RF-02: control de acceso por roles (`ADMIN` / `CAJERO`).
-- RF-03: alta, consulta y gestiÃ³n de cuentas de empleados.
-- RF-04: CRUD completo de catÃ¡logo de productos.
-- RF-05: bÃºsqueda rÃ¡pida por nombre o cÃ³digo de barras.
-- RF-06: registro de resurtido de mercancÃ­a.
-- RF-07: alertas visuales de productos con stock bajo.
-- RF-08: carrito de venta en mostrador y cÃ¡lculo de cambio.
-- RF-09: validaciÃ³n y descuento automÃ¡tico de inventario al confirmar venta.
-- RF-10: historial de transacciones y corte de caja diario.
+### Solución Implementada
+Se desarrolló una aplicación web responsiva de despliegue ágil (local o en la nube) estructurada en tres módulos funcionales desacoplados:
+1. **Seguridad y Control de Acceso (`auth`):** Autenticación mediante **JSON Web Tokens (JWT)**, cifrado de contraseñas con **BCrypt** y separación de privilegios por roles (`ADMIN` y `CAJERO`).
+2. **Catálogo e Inventario (`inventory`):** Gestión CRUD de artículos, búsqueda instantánea por nombre o código de barras, registro de entradas por resurtido y alertas visuales de stock mínimo.
+3. **Ventas y Corte Diario (`sales`):** Carrito de cobro en mostrador, cálculo automático de cambio, descuento transaccional de inventario y reporte consolidado de ventas por fecha.
 
-## TecnologÃ­as Utilizadas
-- Java 17 (JDK 17)
-- Spring Boot 3.3.5 (Web, Security, Data JPA, Validation)
-- Base de datos H2 (persistencia en archivo local compatible con MySQL)
-- JUnit 5 y Spring Security Test
-- GitHub Actions (integraciÃ³n continua) y GitHub Projects (Kanban)
+### Arquitectura de la Solución
+La solución sigue una arquitectura cliente-servidor en capas sobre **Spring Boot 3.3.5** con servidor embebido **Apache Tomcat**:
+- **Capa de Presentación:** Interfaz web ligera (`HTML5 / CSS3 / JavaScript Vanilla`) servida de forma estática desde el servidor web embebido, adaptable a PC, laptop o tableta.
+- **Capa de Seguridad y API REST:** Controladores RESTful protegidos mediante filtros `Spring Security + JWT` que intercambian datos en formato `JSON` sobre HTTP/HTTPS.
+- **Capa de Negocio y Persistencia:** Servicios transaccionales (`@Transactional`) comunicados con **Spring Data JPA / Hibernate** hacia una base de datos **H2** persistida en archivo local (`./data/eltrebol_db`) en modo de compatibilidad **MySQL**.
 
-## EjecuciÃ³n Local
-```bash
-# Ejecutar pruebas automatizadas
-mvn clean test
+---
 
-# Iniciar servidor web en http://localhost:8080
-mvn spring-boot:run
-```
+## 2. Tabla de Contenidos (Documentación Técnica)
+
+Consulta cada sección detallada en la **Wiki oficial del repositorio**:
+
+- [1. Requerimientos Técnicos del Sistema](https://github.com/pastelin/abarrotes-eltrebol/wiki/1.-Requerimientos-Tecnicos)
+- [2. Guía de Instalación y Despliegue (Desarrollo y Producción)](https://github.com/pastelin/abarrotes-eltrebol/wiki/2.-Instalacion-y-Despliegue)
+- [3. Configuración del Producto y Requerimientos](https://github.com/pastelin/abarrotes-eltrebol/wiki/3.-Configuracion)
+- [4. Manual de Uso (Usuario Final / Cajero y Administrador)](https://github.com/pastelin/abarrotes-eltrebol/wiki/4.-Manual-de-Uso)
+- [5. Guía de Contribución (Gitflow y Pull Requests)](https://github.com/pastelin/abarrotes-eltrebol/wiki/5.-Guia-de-Contribucion)
+- [6. Roadmap (Funcionalidades Futuras V2.0)](https://github.com/pastelin/abarrotes-eltrebol/wiki/6.-Roadmap)
